@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Guía de Prospectos, paso a paso">
+<meta property="og:description" content="Lo que ve y lo que hace cada área, en el orden en que avanza un prospecto.">
+<meta property="og:type" content="website">
+<title>Prospectos · Guía por área</title>
+<style>
+:root{
+  color-scheme:light;
+  --navy:#0b2545; --tinta:#14171f; --tinta2:#454d5e; --tinta3:#5f677a; --linea:#e0e4ec; --fondo:#f3f5f9; --papel:#fff;
+  --punto:#e8480f; --menu-w:256px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1d5fd1;outline-offset:2px}
+.salto{position:absolute;left:-9999px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:50}
+.salto:focus{left:8px}
+
+.app{display:grid;grid-template-columns:var(--menu-w) minmax(0,1fr);height:100dvh}
+body.menu-plegado .app{grid-template-columns:minmax(0,1fr)}
+body.menu-plegado .menu{display:none}
+
+/* ── menú lateral por área ── */
+.menu{background:var(--navy);color:#dbe4f3;overflow:hidden;padding:18px 12px 14px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.marca{padding:0 8px;display:flex;flex-direction:column}
+.marca b{font-size:18px;color:#fff;letter-spacing:-.01em}
+.marca span{font-size:13px;color:#9fb2d1}
+.menu ul,.menu ol{list-style:none;margin:0;padding:0}
+.roles{display:flex;flex-direction:column;gap:2px}
+.roles button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;border-radius:10px;padding:6px 10px;color:#dbe4f3;min-height:38px;font-size:15px}
+.roles button:hover{background:rgba(255,255,255,.08)}
+.roles button[aria-pressed=true]{background:#fff;color:var(--navy);font-weight:700}
+.roles .pto{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.roles .n{margin-left:auto;font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+.indice{counter-reset:i;border-top:1px solid rgba(255,255,255,.14);padding-top:10px;display:flex;flex-direction:column;gap:1px;overflow:auto;min-height:0;flex:1}
+.menu nav:last-of-type{flex:1;min-height:0;display:flex;flex-direction:column}
+.indice li{counter-increment:i}
+.indice button{width:100%;display:grid;grid-template-columns:24px 1fr;gap:6px;text-align:left;background:none;border:0;border-radius:8px;padding:5px 8px;color:#b9c8e2;font-size:13.5px;line-height:1.3;min-height:32px}
+.indice button::before{content:counter(i);font-size:12px;opacity:.7;padding-top:2px;font-variant-numeric:tabular-nums}
+.indice button:hover{background:rgba(255,255,255,.07)}
+.indice button[aria-current=step]{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+.velo{position:fixed;inset:0;background:rgba(11,37,69,.55);z-index:20}
+
+/* ── columna principal ── */
+.principal{display:flex;flex-direction:column;min-width:0;height:100dvh}
+.barra{display:flex;align-items:center;gap:14px;padding:12px 28px;background:#fff;border-bottom:1px solid var(--linea)}
+.boton-menu{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--linea);background:#fff;border-radius:10px;padding:8px 12px;min-height:44px;font-weight:600;color:var(--navy)}
+.avance{flex:1;height:8px;border-radius:99px;background:#e1e6ef;overflow:hidden}
+.avance i{display:block;height:100%;width:0;background:var(--navy);border-radius:99px;transition:width .4s ease}
+.cuenta{font-size:13px;color:var(--tinta3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lienzo{flex:1;overflow:auto;overscroll-behavior:contain;outline:none}
+.pie-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 28px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--linea)}
+.nav{border:1px solid var(--linea);background:#fff;border-radius:12px;padding:10px 18px;min-height:46px;font-weight:700;color:var(--navy)}
+.nav:hover{background:#f1f4f9}
+.nav.primario{background:var(--navy);border-color:var(--navy);color:#fff}
+.nav.primario:hover{background:#12335f}
+.nav:disabled{opacity:.4;cursor:default}
+.anuncio{font-size:13px;color:var(--tinta3);text-align:center;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── lámina ── */
+.lamina{min-height:100%;display:grid;grid-template-columns:minmax(280px,33%) minmax(0,1fr);gap:36px;align-items:center;padding:24px 36px}
+.lamina.sola{grid-template-columns:minmax(0,1fr);align-content:center;max-width:1080px;margin:0 auto;width:100%}
+.lamina.entra .texto{animation:entra .42s ease-out both}
+.lamina.entra .fotos{animation:entra .5s .08s ease-out both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.rol{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--c,var(--navy));padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(38px,5.2vw,64px);line-height:1.08;margin:0 0 16px;color:#fff;letter-spacing:-.02em}
+h2{font-size:clamp(25px,2.4vw,34px);line-height:1.18;margin:12px 0 18px;color:var(--navy);letter-spacing:-.01em;text-wrap:balance}
+h3{margin:0 0 8px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--tinta3)}
+.bloque{margin:0 0 18px}
+.bloque ol{list-style:none;margin:0;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:10px}
+.bloque li{counter-increment:p;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;color:var(--tinta2)}
+.bloque li::before{content:counter(p);width:24px;height:24px;border-radius:50%;background:#aab3c4;color:#fff;font:700 12px/24px system-ui;text-align:center;margin-top:1px}
+.bloque li.con::before{background:var(--punto)}
+.bloque li b{color:var(--tinta)}
+.donde p{margin:0;padding:8px 12px;background:#e9eef7;border-radius:8px;color:var(--navy);font-weight:600;font-size:15px}
+.ojo{padding:12px 14px;border:1px solid #efd8a6;background:#fff7e8;border-radius:10px;color:#5a3a00}
+.ojo h3{color:#8a5a00;margin-bottom:4px}
+.ojo p{margin:0;font-size:15px}
+
+/* ── capturas ── */
+.fotos{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;min-width:0}
+.fotos.n1{--hmax:calc(100dvh - 190px)}
+.fotos.n2{--hmax:calc(100dvh - 204px)}
+.fotos.n3{display:grid;grid-template-columns:1fr 1fr;--hmax:calc((100dvh - 214px) / 2)}
+.fotos.n3 .cap:first-child{grid-column:1 / -1;justify-self:center}
+.fotos.n3 .cap:not(:first-child){width:100%}
+.cap{position:relative;margin:0;width:min(100%,calc(var(--hmax) * var(--k,1) * var(--ar)));padding:7px}
+.ampliar{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.ampliar img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--linea);border-radius:10px;box-shadow:0 8px 28px rgba(11,37,69,.12)}
+.ampliar:hover img{box-shadow:0 10px 34px rgba(11,37,69,.2)}
+
+/* círculo numerado que late sobre el botón */
+.pt{position:absolute;border:2px solid var(--punto);border-radius:8px;pointer-events:none}
+.pt::after{content:"";position:absolute;inset:-5px;border:2px solid var(--punto);border-radius:12px;opacity:0;animation:late 2s ease-out infinite}
+.pt b{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--punto);color:#fff;font:700 13px/24px system-ui;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.28);animation:pulso 2s ease-in-out infinite}
+@keyframes late{0%{transform:scale(.96);opacity:.85}70%,100%{transform:scale(1.14);opacity:0}}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+/* ── portada, cómo usar, reglas ── */
+.portada{background:var(--navy);grid-template-columns:minmax(0,1fr);align-content:center;padding:48px}
+.portada p{color:#c9d4e6;font-size:20px;max-width:46ch;margin:0 0 14px}
+.portada .pie{font-size:14px;margin-top:34px}
+.boton{margin-top:22px;border:0;border-radius:12px;background:#fff;color:var(--navy);font-weight:800;padding:14px 24px;font-size:17px;min-height:48px}
+.boton:hover{background:#e9eef7}
+.camino{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 20px}
+.camino span{background:#fff;border:1px solid var(--linea);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600;color:var(--navy)}
+.camino i{color:var(--tinta3);font-style:normal}
+.uso{margin:0 0 22px;padding-left:20px;color:var(--tinta2)}
+.uso li{margin:0 0 6px}
+.mini{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--punto);color:#fff;font:700 12px/20px system-ui;text-align:center}
+.cartas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.carta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;background:#fff;border:1px solid var(--linea);border-radius:12px;padding:14px 16px;color:var(--tinta2);font-size:15px}
+.carta:hover{border-color:var(--c);box-shadow:0 4px 14px rgba(11,37,69,.1)}
+.carta b{color:var(--tinta)}
+.reglas{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.reglas li{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:14px 16px;color:var(--tinta2)}
+.reglas b{color:var(--tinta)}
+
+/* ── captura ampliada ── */
+dialog#visor{border:0;padding:0;background:transparent;max-width:96vw;max-height:96dvh;overflow:visible}
+dialog#visor::backdrop{background:rgba(8,20,40,.82)}
+#visor-cont{display:flex;justify-content:center}
+#visor-cont .cap{width:min(94vw,calc(88dvh * var(--ar)));padding:10px}
+#visor-cont .ampliar{cursor:default}
+.cerrar{position:absolute;right:-4px;top:-14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:18px;font-weight:800;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+
+/* ── celular y pantallas angostas ── */
+@media (max-width:1000px){
+  .lamina{grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;padding:20px 16px 28px}
+  .lamina.sola{padding:20px 16px 28px}
+  .fotos.n1,.fotos.n2,.fotos.n3{--hmax:none}
+  .cap{width:100%}
+  .fotos.n3{grid-template-columns:1fr}
+  .portada{padding:36px 16px}
+  .barra{padding:10px 16px}
+  .pie-nav{padding-left:16px;padding-right:16px}
+  .anuncio{display:none}
+}
+@media (max-width:899px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .menu{position:fixed;inset:0 auto 0 0;width:min(86vw,320px);z-index:30;transform:translateX(-102%);transition:transform .28s ease;box-shadow:6px 0 24px rgba(0,0,0,.3)}
+  body.menu-abierto .menu{transform:none}
+  .nav{flex:1}
+}
+
+/* ── «reducir movimiento»: todo queda quieto; los círculos se quedan como anillo fijo ── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .pt::after{opacity:.4;transform:scale(1.08)}
+}
+
+</style>
+</head>
+<body>
+<a class="salto" href="#lamina">Ir a la lámina</a>
+<div class="app">
+<aside class="menu" id="menu" aria-label="Áreas y láminas">
+  <div class="marca"><b>Prospectos</b><span>Guía por área</span></div>
+  <nav aria-label="Elige tu área"><ul class="roles" id="roles"></ul></nav>
+  <nav aria-label="Láminas del área"><ol class="indice" id="indice"></ol></nav>
+</aside>
+<div class="velo" id="velo" hidden></div>
+<main class="principal">
+  <header class="barra">
+    <button class="boton-menu" id="abrir-menu" type="button" aria-controls="menu" aria-expanded="true">☰ <span>Áreas</span></button>
+    <div class="avance" role="progressbar" aria-label="Avance de la guía" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progreso"><i id="progreso-i"></i></div>
+    <span class="cuenta" id="cuenta">1 / 1</span>
+  </header>
+  <div id="lamina" tabindex="-1" class="lienzo">
+<section class="lamina portada" data-id="portada" data-roles="todos" data-titulo="Portada" aria-labelledby="t-portada">
+  <div class="texto">
+    <h1 id="t-portada">Guía de Prospectos,<br>paso a paso</h1>
+    <p>Para los Beefeaters: lo que ve y lo que hace cada área, en el orden en que avanza un prospecto.</p>
+    <p class="pie">Núcleo ADC · Prospectos · Noviembre 2026 · Las capturas son de datos de prueba.</p>
+    <button class="boton" type="button" data-sig>Empezar →</button>
+  </div>
+</section><section class="lamina sola" data-id="empezar" data-roles="todos" data-titulo="Cómo usar esta guía" aria-labelledby="t-empezar">
+  <div class="texto">
+    <h2 id="t-empezar">Cómo usar esta guía</h2>
+    <div class="camino"><span>Entrevista</span><i>→</i><span>SaleU</span><i>→</i><span>Asignación</span><i>→</i><span>Documentos</span><i>→</i><span>Pago</span><i>→</i><span>Crédito o Contado</span><i>→</i><span>Factura</span><i>→</i><span>Seguro</span><i>→</i><span>Entrega</span></div>
+    <ul class="uso">
+      <li><b>Elige tu área</b> (aquí abajo o en el menú): la guía te enseña solo sus láminas.</li>
+      <li>Cada lámina dice <b>qué haces</b>, <b>dónde</b> y, si hace falta, el <b>ojo</b>.</li>
+      <li>El <span class="mini">1</span> naranja que late señala el botón del que se habla.</li>
+      <li>Toca una captura para <b>ampliarla</b>. Pasa de lámina con las flechas ← → o los botones.</li>
+    </ul>
+    <div class="cartas"><button type="button" class="carta" data-rol="asesor" style="--c:#1d5fd1"><span class="rol" style="--c:#1d5fd1">Asesor</span><span>Ve <b>solo sus prospectos</b>. Registra, arma el expediente, asigna la unidad, sube pagos y arma el crédito o el contado.</span></button><button type="button" class="carta" data-rol="gerente" style="--c:#7a3fc4"><span class="rol" style="--c:#7a3fc4">Gerente de Ventas</span><span>Ve los de sus sucursales. Aparta y libera unidades, pasa prospectos a otro asesor y valida el contado.</span></button><button type="button" class="carta" data-rol="fyi" style="--c:#0a7468"><span class="rol" style="--c:#0a7468">F&I</span><span>Ve los de sus sucursales. Valida y envía las solicitudes, registra la respuesta del banco, el contrato y el desembolso.</span></button><button type="button" class="carta" data-rol="conta" style="--c:#965800"><span class="rol" style="--c:#965800">Contabilidad</span><span>Ve los de sus sucursales. Valida, rechaza o pospone cada pago.</span></button><button type="button" class="carta" data-rol="admon" style="--c:#276b2b"><span class="rol" style="--c:#276b2b">Administración de Ventas</span><span>Ve los de sus sucursales. Valida los papeles, da de alta al cliente en el DMS y factura el contado.</span></button><button type="button" class="carta" data-rol="caja" style="--c:#a8380a"><span class="rol" style="--c:#a8380a">Caja</span><span>Ve los de sus sucursales. Timbra en el DMS y sube el PDF y el XML de cada pago validado.</span></button><button type="button" class="carta" data-rol="soporte" style="--c:#5b6474"><span class="rol" style="--c:#5b6474">Consulta y Soporte</span><span>Dirección, jefes de piso, coordinación de entregas y los Beefeaters: <b>solo miran</b>. «Ver como» enseña la pantalla de cada área.</span></button></div>
+  </div>
+</section><section class="lamina" id="l-entrada" data-id="entrada" data-roles="todos" data-titulo="Dónde se entra" aria-labelledby="t-entrada">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#0b2545">Todos</span></div>
+    <h2 id="t-entrada">Dónde se entra</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>En el <b>Hub</b> de Núcleo ADC, <b>Prospectos</b> está en el menú de la izquierda. El número naranja son tus pendientes.</span></li><li class=con><span>La <b>Bandeja</b> junta lo que te toca en todas las apps: <b>Pendientes, Vencidas y Realizadas</b>.</span></li><li><span>Si algo falla, el botón <b>Soporte</b> (arriba, en cualquier pantalla de Prospectos): escribe qué pasó, pega una captura y da <b>Enviar a TI</b>.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Hub › menú de la izquierda › Prospectos</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>La pantalla en la que estabas va sola con el reporte, y ahí mismo llega la respuesta.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:2.4393;--k:0.448"><button class="ampliar" type="button" aria-label="Ampliar la captura: El Hub con el menú de la izquierda y la Bandeja"><img src="img/00-hub.png" width="1366" height="560" alt="El Hub con el menú de la izquierda y la Bandeja" loading="lazy" decoding="async"><i class="pt" style="left:0.88%;top:11.61%;width:2.42%;height:5.89%"><b>1</b></i><i class="pt" style="left:67.50%;top:26.61%;width:6.52%;height:4.29%"><b>2</b></i></button></figure><figure class="cap" style="--ar:1.8714;--k:0.512"><button class="ampliar" type="button" aria-label="Ampliar la captura: Panel Soporte TI para avisar a TI"><img src="img/00b-soporte.png" width="1310" height="700" alt="Panel Soporte TI para avisar a TI" loading="lazy" decoding="async"></button></figure></div>
+</section><section class="lamina" id="l-lista" data-id="lista" data-roles="asesor gerente" data-titulo="La lista de prospectos" aria-labelledby="t-lista">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span><span class="rol" style="--c:#7a3fc4">Gerente de Ventas</span></div>
+    <h2 id="t-lista">La lista de prospectos</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>Toca <b>+ prospecto</b> para registrar uno nuevo.</span></li><li class=con><span>Cambia entre <b>Lista</b> y <b>Tablero</b>.</span></li><li><span>Busca por nombre, folio, teléfono o VIN. Cada renglón dice qué busca, la forma de compra, si está ligado a SaleU, el último movimiento y los <b>días sin novedad</b>.</span></li><li><span>En <b>Asuntos</b> salen los iconos de lo que está abierto y avisos como «Pago rechazado».</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Inicio</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>El asesor ve <b>solo los prospectos que tiene asignados</b>.</p></div>
+  </div>
+  <div class="fotos n1"><figure class="cap" style="--ar:1.6659;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Lista de prospectos del asesor"><img src="img/01-lista.png" width="1366" height="820" alt="Lista de prospectos del asesor" loading="lazy" decoding="async"><i class="pt" style="left:89.13%;top:10.37%;width:7.94%;height:3.66%"><b>1</b></i><i class="pt" style="left:82.28%;top:10.73%;width:5.75%;height:2.93%"><b>2</b></i></button></figure></div>
+</section><section class="lamina" id="l-tablero" data-id="tablero" data-roles="asesor gerente" data-titulo="El Tablero" aria-labelledby="t-tablero">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span><span class="rol" style="--c:#7a3fc4">Gerente de Ventas</span></div>
+    <h2 id="t-tablero">El Tablero</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>Toca <b>Tablero</b>: la misma lista, acomodada en <b>una columna por asunto abierto</b> (Asignación, Documentos, Crédito, Pago…).</span></li><li><span>Cada tarjeta dice en qué va el asunto y cuántos días lleva sin novedad.</span></li><li><span>Sirve para ver de un vistazo qué está detenido y en qué paso.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Inicio › Tablero</p></div>
+    
+  </div>
+  <div class="fotos n1"><figure class="cap" style="--ar:1.6659;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Tablero de prospectos por asunto"><img src="img/01b-tablero.png" width="1366" height="820" alt="Tablero de prospectos por asunto" loading="lazy" decoding="async"><i class="pt" style="left:82.21%;top:10.73%;width:5.71%;height:2.93%"><b>1</b></i></button></figure></div>
+</section><section class="lamina" id="l-registrar" data-id="registrar" data-roles="asesor fyi" data-titulo="Registrar un prospecto" aria-labelledby="t-registrar">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span><span class="rol" style="--c:#0a7468">F&I</span></div>
+    <h2 id="t-registrar">Registrar un prospecto</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>Toca <b>+ prospecto</b> y elige <b>En blanco</b> (captura manual)…</span></li><li class=con><span>…o <b>De SaleU</b>: busca el lead por teléfono o correo mientras escribes.</span></li><li class=con><span><b>Paso 1:</b> nombre, cuándo se entrevistó, teléfono y correo. <b>Paso 2:</b> la entrevista.</span></li><li><span>Si salen <b>«Coincidencias encontradas»</b>, revisa que no sea la misma persona antes de seguir.</span></li><li><span>F&amp;I también registra: elige la sucursal y el asesor que lo va a llevar.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Inicio › + prospecto</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Si no terminas, el borrador se guarda <b>7 días</b>.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:5.0385;--k:0.311"><button class="ampliar" type="button" aria-label="Ampliar la captura: Menú + prospecto: En blanco o De SaleU"><img src="img/02-menu-nuevo.png" width="1310" height="260" alt="Menú + prospecto: En blanco o De SaleU" loading="lazy" decoding="async"><i class="pt" style="left:83.59%;top:30.00%;width:12.21%;height:14.35%"><b>1</b></i><i class="pt" style="left:83.59%;top:48.96%;width:12.21%;height:20.96%"><b>2</b></i></button></figure><figure class="cap" style="--ar:1.1594;--k:0.649"><button class="ampliar" type="button" aria-label="Ampliar la captura: Nuevo prospecto, paso 1: datos del cliente"><img src="img/03-alta.png" width="640" height="552" alt="Nuevo prospecto, paso 1: datos del cliente" loading="lazy" decoding="async"><i class="pt" style="left:83.70%;top:92.23%;width:13.02%;height:5.43%"><b>3</b></i></button></figure></div>
+</section><section class="lamina" id="l-ficha" data-id="ficha" data-roles="todos" data-titulo="La ficha del prospecto" aria-labelledby="t-ficha">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#0b2545">Todos</span></div>
+    <h2 id="t-ficha">La ficha del prospecto</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span><b>Camino</b>: los pasos del prospecto. Arriba, <b>«Lo que sigue»</b> dice qué toca ahora. <b>Órbita</b> muestra lo mismo en dibujo.</span></li><li><span>Toca un paso: abre su detalle y su historia.</span></li><li><span><b>Lo que le ha pasado</b>: la historia, agrupada por asunto.</span></li><li><span><b>Expediente</b>: CURP, RFC, teléfono, correo y los papeles subidos.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Inicio › toca un prospecto: la ficha se abre a un lado</p></div>
+    
+  </div>
+  <div class="fotos n1"><figure class="cap" style="--ar:1.6659;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ficha del prospecto con el Camino y el Expediente"><img src="img/04-ficha-nuevo.png" width="1366" height="820" alt="Ficha del prospecto con el Camino y el Expediente" loading="lazy" decoding="async"><i class="pt" style="left:32.27%;top:17.80%;width:3.80%;height:2.93%"><b>1</b></i></button></figure></div>
+</section><section class="lamina" id="l-entrevista" data-id="entrevista" data-roles="asesor" data-titulo="La entrevista decide el camino" aria-labelledby="t-entrevista">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span></div>
+    <h2 id="t-entrevista">La entrevista decide el camino</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span>Guarda el medio de contacto, el auto de interés, la <b>forma de compra</b> y si trae auto a cuenta.</span></li><li><span><b>«Con financiamiento»</b> abre el paso <b>Crédito</b>; <b>«De contado»</b> abre <b>Contado</b>. Nunca los dos.</span></li><li><span>Se corrige con el lápiz de cada respuesta.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Ficha › Entrevista</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>«Quiere ver opciones» no abre Crédito ni Contado hasta que la entrevista diga la forma de compra.</p></div>
+  </div>
+  <div class="fotos n1"><figure class="cap" style="--ar:1.6659;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: El paso Entrevista abierto en la ficha"><img src="img/05-entrevista.png" width="1366" height="820" alt="El paso Entrevista abierto en la ficha" loading="lazy" decoding="async"></button></figure></div>
+</section><section class="lamina" id="l-expediente" data-id="expediente" data-roles="asesor" data-titulo="Expediente: los papeles" aria-labelledby="t-expediente">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span></div>
+    <h2 id="t-expediente">Expediente: los papeles</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span>En <b>Expediente</b> sale cada prospecto con cuántos documentos tiene, cuántos faltan por validar y cuántos se rechazaron.</span></li><li><span>Toca al prospecto: ahí se <b>suben y se cambian</b> la identificación, el comprobante de domicilio, la constancia de situación fiscal y la CURP (si financia, también ingresos y estados de cuenta).</span></li><li><span>Desde la ficha se llega igual, con <b>«Abrir expediente»</b>.</span></li><li><span>Los valida <b>Administración de Ventas</b> (o F&amp;I). Si rechazan uno, ves el motivo y lo vuelves a subir.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Expediente</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>La <b>CURP es obligatoria</b>, igual que los otros tres papeles.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:1.6659;--k:0.445"><button class="ampliar" type="button" aria-label="Ampliar la captura: Pantalla Expediente con los documentos por prospecto"><img src="img/09a-expediente.png" width="1366" height="820" alt="Pantalla Expediente con los documentos por prospecto" loading="lazy" decoding="async"></button></figure><figure class="cap" style="--ar:1.2435;--k:0.515"><button class="ampliar" type="button" aria-label="Ampliar la captura: El expediente de un prospecto con sus papeles"><img src="img/09b-expediente-ficha.png" width="955" height="768" alt="El expediente de un prospecto con sus papeles" loading="lazy" decoding="async"></button></figure></div>
+</section><section class="lamina" id="l-ine" data-id="ine" data-roles="asesor" data-titulo="La lectura de la INE" aria-labelledby="t-ine">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span></div>
+    <h2 id="t-ine">La lectura de la INE</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span>Sube la INE (frente y reverso): la app <b>lee sola</b> la CURP, el número, la vigencia, el nombre y el domicilio.</span></li><li class=con><span>Lo que el lector no leyó seguro sale como <b>«pendiente de confirmar»</b>: compáralo con la INE («Ver la INE») y da <b>Confirmar</b>.</span></li><li><span>Si la INE no trajo la CURP, se teclea.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Expediente › el prospecto › Lectura de la INE</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Para que la lea bien: la credencial derecha, sin reflejos y dentro del marco.</p></div>
+  </div>
+  <div class="fotos n1"><figure class="cap" style="--ar:0.7692;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Lo que leyó el lector de la INE, con datos por confirmar"><img src="img/06-lector-ine.png" width="600" height="780" alt="Lo que leyó el lector de la INE, con datos por confirmar" loading="lazy" decoding="async"><i class="pt" style="left:50.00%;top:26.60%;width:14.00%;height:3.85%"><b>2</b></i></button></figure></div>
+</section><section class="lamina" id="l-asignar" data-id="asignar" data-roles="asesor" data-titulo="Asignar la unidad" aria-labelledby="t-asignar">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span></div>
+    <h2 id="t-asignar">Asignar la unidad</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>En el paso <b>Asignación</b>, toca <b>Asignar unidad</b>: abre el inventario de Nuevos y Seminuevos, por modelo, versión y color.</span></li><li><span>También puedes teclear el VIN.</span></li><li><span>Si ya está facturado, la app muestra la factura: <b>vincúlala solo si es de ese cliente</b>.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Ficha › Asignación › Asignar unidad</p></div>
+    <div class="ojo"><h3>Ojo</h3><p><b>Asignar no es apartar.</b> El asesor asigna; el apartado lo hace el gerente.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:1.6659;--k:0.480"><button class="ampliar" type="button" aria-label="Ampliar la captura: El paso Asignación sin unidad"><img src="img/07-asignacion.png" width="1366" height="820" alt="El paso Asignación sin unidad" loading="lazy" decoding="async"><i class="pt" style="left:79.97%;top:67.04%;width:9.56%;height:4.02%"><b>1</b></i></button></figure><figure class="cap" style="--ar:1.6659;--k:0.480"><button class="ampliar" type="button" aria-label="Ampliar la captura: El inventario para elegir la unidad"><img src="img/08-inventario.png" width="1366" height="820" alt="El inventario para elegir la unidad" loading="lazy" decoding="async"></button></figure></div>
+</section><section class="lamina" id="l-subirpago" data-id="subirpago" data-roles="asesor" data-titulo="Subir un pago" aria-labelledby="t-subirpago">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span></div>
+    <h2 id="t-subirpago">Subir un pago</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>En <b>Pagos</b>, toca <b>Subir un pago</b> y busca al prospecto (arriba salen los que esperan un pago).</span></li><li><span>Elige el tipo: <b>Transferencia, Depósito en efectivo, Cheque</b> o <b>Tarjeta</b>. «Oferta Comercial» (la Carta Bono) solo se sube con el desembolso iniciado.</span></li><li><span>Captura el monto, la referencia, una observación (por ejemplo, «apartado»), el día en que se pagó y la foto o PDF del comprobante.</span></li><li class=con><span>Toca <b>Subir pago</b>. Queda <b>«Por revisar»</b> hasta que Contabilidad lo valida.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Pagos › Subir un pago (o en la ficha: Pago › Subir pago)</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Si lo rechazan o lo devuelven, sale el motivo: corrige y sube otro.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:3.1190;--k:0.286"><button class="ampliar" type="button" aria-label="Ampliar la captura: Pagos: el botón Subir un pago"><img src="img/10a-pagos-elegir.png" width="1310" height="420" alt="Pagos: el botón Subir un pago" loading="lazy" decoding="async"><i class="pt" style="left:88.64%;top:8.00%;width:8.31%;height:8.57%"><b>1</b></i></button></figure><figure class="cap" style="--ar:0.5641;--k:0.674"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Subir pago"><img src="img/10-subir-pago.png" width="440" height="780" alt="Ventana Subir pago" loading="lazy" decoding="async"><i class="pt" style="left:75.02%;top:94.62%;width:20.20%;height:3.85%"><b>4</b></i></button></figure></div>
+</section><section class="lamina" id="l-revisarpago" data-id="revisarpago" data-roles="conta" data-titulo="Revisar cada pago" aria-labelledby="t-revisarpago">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#965800">Contabilidad</span></div>
+    <h2 id="t-revisarpago">Revisar cada pago</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span><b>Pagos</b> abre en «Por revisar». Abre el renglón con la flecha y toca el pago: sale su ficha con el comprobante. Revísalo contra el banco.</span></li><li class=con><span><b>Validar pago</b> (la ventana pide confirmar).</span></li><li class=con><span><b>Rechazar</b>, con motivo: el asesor lo ve.</span></li><li class=con><span><b>Posponer</b> 24, 48 o 72 horas hábiles (cheques que aún no caen). Un pago ya validado se puede <b>Devolver</b>, con motivo.</span></li><li><span>También valida el pago <b>Desembolso</b> (lo sube F&amp;I) y la <b>Carta Bono</b>.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Pagos</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Nadie valida un pago que subió él mismo.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:2.8478;--k:0.382"><button class="ampliar" type="button" aria-label="Ampliar la captura: Pagos por revisar"><img src="img/16-pagos-por-revisar.png" width="1310" height="460" alt="Pagos por revisar" loading="lazy" decoding="async"><i class="pt" style="left:7.63%;top:49.50%;width:1.83%;height:5.22%"><b>1</b></i></button></figure><figure class="cap" style="--ar:1.2435;--k:0.578"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ficha del pago con Validar, Rechazar y Posponer"><img src="img/17-ficha-pago.png" width="955" height="768" alt="Ficha del pago con Validar, Rechazar y Posponer" loading="lazy" decoding="async"><i class="pt" style="left:3.64%;top:33.01%;width:10.59%;height:4.69%"><b>2</b></i><i class="pt" style="left:15.08%;top:33.01%;width:8.50%;height:4.69%"><b>3</b></i><i class="pt" style="left:3.64%;top:50.49%;width:8.05%;height:4.69%"><b>4</b></i></button></figure></div>
+</section><section class="lamina" id="l-apartar" data-id="apartar" data-roles="gerente" data-titulo="Apartar la unidad" aria-labelledby="t-apartar">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#7a3fc4">Gerente de Ventas</span></div>
+    <h2 id="t-apartar">Apartar la unidad</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>En <b>Unidad › Asignaciones</b> salen las unidades por apartar, con su pago y su crédito. Toca <b>Apartar</b>.</span></li><li><span>Se aparta con un <b>pago validado</b> por Contabilidad o un <b>crédito aprobado</b>, más la <b>identificación</b> del cliente. La ventana dice si eso cubre el precio.</span></li><li class=con><span>Confirma con <b>Apartar</b>.</span></li><li><span>Al apartar o rechazar dejas una nota: la ven el asesor, F&amp;I y administración.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Unidad › Asignaciones</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>El apartado dura <b>7 días</b>; desde el día 7 sale en rojo.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:2.3393;--k:0.384"><button class="ampliar" type="button" aria-label="Ampliar la captura: Unidad, pestaña Asignaciones"><img src="img/13-asignaciones.png" width="1310" height="560" alt="Unidad, pestaña Asignaciones" loading="lazy" decoding="async"><i class="pt" style="left:76.24%;top:33.04%;width:5.33%;height:5.36%"><b>1</b></i></button></figure><figure class="cap" style="--ar:1.0359;--k:0.576"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Apartar la unidad"><img src="img/12-apartar.png" width="520" height="502" alt="Ventana Apartar la unidad" loading="lazy" decoding="async"><i class="pt" style="left:74.48%;top:91.37%;width:21.48%;height:5.98%"><b>3</b></i></button></figure></div>
+</section><section class="lamina" id="l-liberar" data-id="liberar" data-roles="gerente" data-titulo="Liberar la unidad y pasar a otro asesor" aria-labelledby="t-liberar">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#7a3fc4">Gerente de Ventas</span></div>
+    <h2 id="t-liberar">Liberar la unidad y pasar a otro asesor</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span><b>Liberar</b>: a mano y con motivo, desde Unidad › Asignaciones. Para volver a pedirla, el asesor la asigna otra vez.</span></li><li class=con><span><b>Pasar a otro asesor</b> («cambiar», junto al nombre del asesor en la ficha): solo a un asesor de la misma sucursal; el motivo queda en la historia.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Unidad › Asignaciones · Ficha › cambiar</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Una unidad ya entregada no se libera.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:1.3265;--k:0.480"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Liberar la unidad"><img src="img/14-liberar.png" width="520" height="392" alt="Ventana Liberar la unidad" loading="lazy" decoding="async"><i class="pt" style="left:75.17%;top:89.06%;width:20.79%;height:7.65%"><b>1</b></i></button></figure><figure class="cap" style="--ar:1.3291;--k:0.480"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Pasar a otro asesor"><img src="img/15-pasar.png" width="420" height="316" alt="Ventana Pasar a otro asesor" loading="lazy" decoding="async"><i class="pt" style="left:79.19%;top:85.47%;width:15.81%;height:10.13%"><b>2</b></i></button></figure></div>
+</section><section class="lamina" id="l-alta" data-id="alta" data-roles="admon" data-titulo="Validar los papeles y dar de alta al cliente" aria-labelledby="t-alta">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#276b2b">Administración de Ventas</span></div>
+    <h2 id="t-alta">Validar los papeles y dar de alta al cliente</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>En <b>Expediente</b> filtra por <b>Alta en DMS</b> para ver las altas pendientes.</span></li><li class=con><span>Abre al cliente y <b>valida</b> o rechaza, con motivo, la identificación, el comprobante de domicilio, la constancia y la CURP.</span></li><li><span>El <b>alta en DMS</b> se marca sola cuando el cliente aparece en el DMS por RFC o CURP (la carga corre a las 6:00, 15:00 y 23:00).</span></li><li class=con><span>Si no se marca (por ejemplo, un RFC con error): <b>«Marcar como dado de alta»</b>.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Expediente › Altas de clientes</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Sin alta en DMS, Caja no puede subir el comprobante fiscal: el pago validado dice «Requiere el alta del cliente en el DMS».</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:2.5192;--k:0.433"><button class="ampliar" type="button" aria-label="Ampliar la captura: Expediente, Altas de clientes"><img src="img/18-altas.png" width="1310" height="520" alt="Expediente, Altas de clientes" loading="lazy" decoding="async"><i class="pt" style="left:49.94%;top:17.56%;width:11.22%;height:5.77%"><b>1</b></i></button></figure><figure class="cap" style="--ar:1.7057;--k:0.527"><button class="ampliar" type="button" aria-label="Ampliar la captura: Alta del cliente con sus papeles"><img src="img/19-alta-cliente.png" width="1310" height="768" alt="Alta del cliente con sus papeles" loading="lazy" decoding="async"><i class="pt" style="left:85.78%;top:54.60%;width:5.05%;height:3.91%"><b>2</b></i><i class="pt" style="left:87.56%;top:84.51%;width:12.37%;height:4.43%"><b>4</b></i></button></figure></div>
+</section><section class="lamina" id="l-caja" data-id="caja" data-roles="caja" data-titulo="Subir el PDF y el XML" aria-labelledby="t-caja">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#a8380a">Caja</span></div>
+    <h2 id="t-caja">Subir el PDF y el XML</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span>En <b>Pagos</b>, Caja ve solo los pagos <b>ya validados</b>.</span></li><li class=con><span>Con el cliente dado de alta, el pago dice <b>«Por timbrar»</b>: timbra en el DMS y, abajo, en <b>Anticipo o recibo</b>, sube el <b>PDF y el XML</b> juntos.</span></li><li class=con><span>La ventana propone el tipo: <b>Anticipo</b> si la unidad todavía no está facturada, <b>Recibo</b> si ya lo está (Caja lo puede cambiar). En la Carta Bono se sube la <b>nota de crédito</b>.</span></li><li><span>Al subirlos, el pago pasa a <b>«Timbrado»</b>.</span></li><li><span>«Esperando alta en DMS»: lo resuelve Administración de Ventas.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Pagos › el pago validado › Anticipo o recibo</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Caja no valida pagos: eso es de Contabilidad.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:1.2396;--k:0.482"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ficha del pago, vista de Caja: tipo, PDF y XML"><img src="img/20d-caja-subir.png" width="957" height="772" alt="Ficha del pago, vista de Caja: tipo, PDF y XML" loading="lazy" decoding="async"><i class="pt" style="left:39.72%;top:78.10%;width:10.43%;height:2.11%"><b>2</b></i><i class="pt" style="left:3.76%;top:72.27%;width:6.88%;height:3.63%"><b>3</b></i></button></figure><figure class="cap" style="--ar:1.2566;--k:0.478"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ficha del pago con el anticipo timbrado"><img src="img/21-caja-ficha.png" width="955" height="760" alt="Ficha del pago con el anticipo timbrado" loading="lazy" decoding="async"></button></figure></div>
+</section><section class="lamina" id="l-financiamiento" data-id="financiamiento" data-roles="asesor fyi gerente" data-titulo="Financiamiento" aria-labelledby="t-financiamiento">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span><span class="rol" style="--c:#7a3fc4">Gerente de Ventas</span><span class="rol" style="--c:#0a7468">F&I</span></div>
+    <h2 id="t-financiamiento">Financiamiento</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span><b>Nuevo crédito</b> abre una solicitud (lo hace el asesor).</span></li><li class=con><span>Antes se llamaba «Crédito». Tiene cuatro pestañas: <b>Solicitudes · Contratos · Desembolsos · Contado</b>.</span></li><li><span>Filtros por periodo, financiera, estatus, asesor y sucursal; <b>Lista</b> o <b>Tablero</b>; Exportar a Excel.</span></li><li><span>Tocar un renglón abre su ficha a un lado.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Financiamiento</p></div>
+    
+  </div>
+  <div class="fotos n1"><figure class="cap" style="--ar:2.3393;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Pantalla Financiamiento, pestaña Solicitudes"><img src="img/22-financiamiento.png" width="1310" height="560" alt="Pantalla Financiamiento, pestaña Solicitudes" loading="lazy" decoding="async"><i class="pt" style="left:88.61%;top:6.00%;width:8.34%;height:6.43%"><b>1</b></i><i class="pt" style="left:9.40%;top:16.84%;width:5.60%;height:4.29%"><b>2</b></i></button></figure></div>
+</section><section class="lamina" id="l-nuevocredito" data-id="nuevocredito" data-roles="asesor" data-titulo="Nuevo crédito" aria-labelledby="t-nuevocredito">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span></div>
+    <h2 id="t-nuevocredito">Nuevo crédito</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span><b>Nuevo crédito</b>: elige al prospecto, las financieras, el precio, el pago inicial y el plazo.</span></li><li class=con><span>Llena la <b>Hoja de datos</b> (en la ficha del crédito): la persona, el domicilio, el trabajo e ingresos, las referencias y lo que piden la ley y el banco. Con ella se llenan solos los formatos de cada financiera.</span></li><li><span>Sube los ingresos (hasta 6 archivos), los estados de cuenta y lo que pida cada financiera.</span></li><li><span>F&amp;I valida y envía; el avance se ve en la ficha.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Financiamiento › Nuevo crédito · Ficha del crédito › Hoja de datos</p></div>
+    
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:0.8871;--k:0.578"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Nuevo crédito: buscar al prospecto"><img src="img/33-nuevo-credito.png" width="440" height="496" alt="Ventana Nuevo crédito: buscar al prospecto" loading="lazy" decoding="async"></button></figure><figure class="cap" style="--ar:2.0275;--k:0.382"><button class="ampliar" type="button" aria-label="Ampliar la captura: Hoja de datos de crédito"><img src="img/33b-hoja.png" width="1180" height="582" alt="Hoja de datos de crédito" loading="lazy" decoding="async"><i class="pt" style="left:89.71%;top:89.26%;width:7.24%;height:5.50%"><b>2</b></i></button></figure></div>
+</section><section class="lamina" id="l-solicitud" data-id="solicitud" data-roles="fyi" data-titulo="Preparar y enviar la solicitud" aria-labelledby="t-solicitud">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#0a7468">F&I</span></div>
+    <h2 id="t-solicitud">Preparar y enviar la solicitud</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span>Cada financiera avanza por su camino: <b>Documentos → Enviada → En el banco → Respuesta → Contrato</b>.</span></li><li class=con><span><b>Valida cada documento</b> de cada financiera: toca <b>Validar</b> y confirma.</span></li><li><span>Abre el formato ya lleno, imprímelo, el cliente firma y se sube el firmado.</span></li><li class=con><span>Con todo validado, <b>Marcar como enviada</b> (la ventana pide el medio de envío, opcional).</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Financiamiento › Solicitudes › la ficha del crédito</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Desde «Marcar como enviada», los papeles de esa financiera ya no cambian.</p></div>
+  </div>
+  <div class="fotos n3"><figure class="cap" style="--ar:1.2435;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ficha del crédito con una financiera por validar"><img src="img/23-ficha-credito.png" width="955" height="768" alt="Ficha del crédito con una financiera por validar" loading="lazy" decoding="async"><i class="pt" style="left:9.32%;top:64.71%;width:7.33%;height:3.65%"><b>2</b></i><i class="pt" style="left:78.43%;top:48.96%;width:15.71%;height:3.91%"><b>4</b></i></button></figure><figure class="cap" style="--ar:1.2435;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: La financiera con sus tres papeles validados"><img src="img/23b-banorte-listo.png" width="955" height="768" alt="La financiera con sus tres papeles validados" loading="lazy" decoding="async"><i class="pt" style="left:78.09%;top:48.75%;width:16.04%;height:4.17%"><b>4</b></i></button></figure><figure class="cap" style="--ar:1.5972;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Marcar como enviada"><img src="img/24-enviada.png" width="460" height="288" alt="Ventana Marcar como enviada" loading="lazy" decoding="async"><i class="pt" style="left:63.17%;top:85.03%;width:32.26%;height:10.42%"><b>4</b></i></button></figure></div>
+</section><section class="lamina" id="l-respuesta" data-id="respuesta" data-roles="fyi" data-titulo="La respuesta del banco" aria-labelledby="t-respuesta">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#0a7468">F&I</span></div>
+    <h2 id="t-respuesta">La respuesta del banco</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span>En la financiera, toca <b>Cambiar estatus</b>: En revisión, Condicionada, Aprobada, Rechazada o Cancelada.</span></li><li class=con><span>Elige el resultado. <b>Aprobada</b> pide «Vigente hasta» (la fecha que dio el banco) y un motivo; Condicionada pide lo que exige la financiera; Rechazada pide el motivo, y el asesor lo ve en la historia.</span></li><li class=con><span>Toca <b>Guardar estatus</b>.</span></li><li class=con><span>Con la solicitud aprobada sale <b>Crear contrato</b>.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Financiamiento › Solicitudes › la ficha › la financiera › Cambiar estatus</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Un estatus ya no se regresa desde la app, tampoco «Rechazada». Si fue error, avisa a Sistemas.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:1.2234;--k:0.482"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Cambiar el estatus en el banco"><img src="img/25-estatus-banco.png" width="460" height="376" alt="Ventana Cambiar el estatus en el banco" loading="lazy" decoding="async"><i class="pt" style="left:50.87%;top:30.59%;width:44.57%;height:11.44%"><b>2</b></i><i class="pt" style="left:69.78%;top:88.56%;width:25.65%;height:7.98%"><b>3</b></i></button></figure><figure class="cap" style="--ar:1.2435;--k:0.478"><button class="ampliar" type="button" aria-label="Ampliar la captura: La financiera aprobada, con Crear contrato"><img src="img/25b-aprobada.png" width="955" height="768" alt="La financiera aprobada, con Crear contrato" loading="lazy" decoding="async"><i class="pt" style="left:82.23%;top:53.01%;width:11.92%;height:4.17%"><b>4</b></i></button></figure></div>
+</section><section class="lamina" id="l-contrato" data-id="contrato" data-roles="fyi" data-titulo="El contrato" aria-labelledby="t-contrato">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#0a7468">F&I</span></div>
+    <h2 id="t-contrato">El contrato</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span><b>Crear contrato</b> desde la financiera aprobada: n.º de contrato, monto a financiar, plazo, número de motor, enganche y seguro.</span></li><li class=con><span><b>Cetelem:</b> Por firmar → sube el contrato firmado con el día de la firma (pasa a Firmado) y la póliza → Autorizado. <b>Las demás:</b> Por autorizar → <b>Autorizado</b> (con «Cambiar estatus»).</span></li><li class=con><span>Toca <b>Guardar estatus</b>. Con el contrato firmado (Cetelem) o autorizado (las demás), las otras financieras de la solicitud quedan <b>Descartadas</b>.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Financiamiento › Solicitudes (Crear contrato) · Contratos (Cambiar estatus)</p></div>
+    
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:0.8718;--k:0.508"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Crear el contrato"><img src="img/25c-crear-contrato.png" width="680" height="780" alt="Ventana Crear el contrato" loading="lazy" decoding="async"><i class="pt" style="left:80.81%;top:94.62%;width:16.10%;height:3.85%"><b>1</b></i></button></figure><figure class="cap" style="--ar:1.1005;--k:0.452"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Cambiar el estatus del contrato"><img src="img/27-estatus-contrato.png" width="460" height="418" alt="Ventana Cambiar el estatus del contrato" loading="lazy" decoding="async"><i class="pt" style="left:4.78%;top:27.51%;width:44.57%;height:10.29%"><b>2</b></i><i class="pt" style="left:69.78%;top:89.71%;width:25.65%;height:7.18%"><b>3</b></i></button></figure></div>
+</section><section class="lamina" id="l-iniciardesembolso" data-id="iniciardesembolso" data-roles="fyi" data-titulo="Iniciar el desembolso" aria-labelledby="t-iniciardesembolso">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#0a7468">F&I</span></div>
+    <h2 id="t-iniciardesembolso">Iniciar el desembolso</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>Con el contrato <b>Autorizado</b>, en su ficha sale <b>Iniciar desembolso</b>.</span></li><li class=con><span>La ventana pide si lleva bono o no. Confirma con <b>Iniciar desembolso</b>.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Financiamiento › Contratos › la ficha del contrato</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Con el desembolso iniciado, el contrato ya no se cancela.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:1.2435;--k:0.513"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ficha del contrato autorizado, con Iniciar desembolso"><img src="img/27b-autorizado.png" width="955" height="768" alt="Ficha del contrato autorizado, con Iniciar desembolso" loading="lazy" decoding="async"><i class="pt" style="left:72.03%;top:9.23%;width:14.51%;height:4.17%"><b>1</b></i></button></figure><figure class="cap" style="--ar:1.6312;--k:0.447"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Iniciar desembolso"><img src="img/27c-iniciar-desembolso.png" width="460" height="282" alt="Ventana Iniciar desembolso" loading="lazy" decoding="async"><i class="pt" style="left:66.33%;top:84.96%;width:29.11%;height:10.64%"><b>2</b></i></button></figure></div>
+</section><section class="lamina" id="l-desembolso" data-id="desembolso" data-roles="fyi conta caja" data-titulo="El desembolso y la Carta Bono" aria-labelledby="t-desembolso">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#0a7468">F&I</span><span class="rol" style="--c:#965800">Contabilidad</span><span class="rol" style="--c:#a8380a">Caja</span></div>
+    <h2 id="t-desembolso">El desembolso y la Carta Bono</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span><b>Desembolso:</b> F&amp;I sube el reporte de operaciones → Contabilidad lo valida → Caja sube el PDF y el XML del recibo.</span></li><li class=con><span><b>Con bono</b>, además, la <b>Carta Bono Enganche</b>: la sube el asesor o F&amp;I con su monto (<b>Subir la Carta Bono</b>) → Contabilidad la valida → Caja sube la nota de crédito.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Financiamiento › Desembolsos › la ficha del desembolso</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>El pago Desembolso y la Carta Bono (Oferta Comercial) solo se suben con el desembolso iniciado.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:1.2435;--k:0.423"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ficha del desembolso en curso"><img src="img/28-desembolso.png" width="955" height="768" alt="Ficha del desembolso en curso" loading="lazy" decoding="async"><i class="pt" style="left:4.38%;top:60.05%;width:14.38%;height:4.17%"><b>2</b></i></button></figure><figure class="cap" style="--ar:0.7746;--k:0.537"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Subir la Carta Bono Enganche"><img src="img/29-carta-bono.png" width="440" height="568" alt="Ventana Subir la Carta Bono Enganche" loading="lazy" decoding="async"><i class="pt" style="left:75.02%;top:92.52%;width:20.20%;height:5.28%"><b>2</b></i></button></figure></div>
+</section><section class="lamina" id="l-terminado" data-id="terminado" data-roles="fyi" data-titulo="Desembolso terminado" aria-labelledby="t-terminado">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#0a7468">F&I</span></div>
+    <h2 id="t-terminado">Desembolso terminado</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span>Así se ve completo: <b>Iniciado → Desembolso → Oferta Comercial → Terminado</b>, con el recibo y la nota de crédito timbrados.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Financiamiento › Desembolsos</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Terminar el desembolso no termina al prospecto: siguen <b>Factura, Seguro y Entrega</b>.</p></div>
+  </div>
+  <div class="fotos n1"><figure class="cap" style="--ar:1.2435;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Desembolso terminado"><img src="img/30-desembolso-terminado.png" width="955" height="768" alt="Desembolso terminado" loading="lazy" decoding="async"></button></figure></div>
+</section><section class="lamina" id="l-factura" data-id="factura" data-roles="todos" data-titulo="Factura, Seguro y Entrega" aria-labelledby="t-factura">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#0b2545">Todos</span></div>
+    <h2 id="t-factura">Factura, Seguro y Entrega</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span><b>Factura:</b> la app la busca sola en el DMS por el VIN de la unidad. Cuando aparece, el paso se cierra con su número, su fecha y su monto.</span></li><li><span><b>Seguro</b> y <b>Entrega</b> se siguen en la ficha. Entrega es el último paso del camino.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Ficha › Factura · Seguro · Entrega</p></div>
+    
+  </div>
+  <div class="fotos n1"><figure class="cap" style="--ar:1.7054;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: El paso Factura cerrado con su número"><img src="img/30b-factura.png" width="955" height="560" alt="El paso Factura cerrado con su número" loading="lazy" decoding="async"></button></figure></div>
+</section><section class="lamina" id="l-contado" data-id="contado" data-roles="asesor gerente fyi admon" data-titulo="Contado" aria-labelledby="t-contado">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#1d5fd1">Asesor</span><span class="rol" style="--c:#7a3fc4">Gerente de Ventas</span><span class="rol" style="--c:#0a7468">F&I</span><span class="rol" style="--c:#276b2b">Administración de Ventas</span></div>
+    <h2 id="t-contado">Contado</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li><span>Si la entrevista dice «De contado», la ficha muestra <b>Contado</b> en lugar de Crédito.</span></li><li class=con><span>En Financiamiento › Contado, el asesor da <b>Nuevo contado</b> y elige al prospecto (solo salen los de contado).</span></li><li><span>Pide los cuatro papeles <b>subidos</b> (identificación, domicilio, constancia y CURP) y la unidad apartada. Se capturan los precios (boletín, bonificación y precio factura), el seguro y el tipo de venta; lo demás se llena solo.</span></li><li class=con><span>Lo valida el <b>Gerente de Ventas o F&amp;I</b> (basta uno): toca <b>Validar</b>. Si lo rechazan, el asesor lo corrige.</span></li><li><span>Validado, avisa a <b>Administración de Ventas</b>, que factura en el DMS.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › Financiamiento › Contado</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>Validar los papeles es del Expediente; Nuevo contado solo pide que estén subidos.</p></div>
+  </div>
+  <div class="fotos n3"><figure class="cap" style="--ar:3.1190;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Financiamiento, pestaña Contado"><img src="img/31-contado-lista.png" width="1310" height="420" alt="Financiamiento, pestaña Contado" loading="lazy" decoding="async"><i class="pt" style="left:88.08%;top:8.00%;width:8.86%;height:8.57%"><b>2</b></i></button></figure><figure class="cap" style="--ar:1.1340;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ventana Nuevo contado: solo los de contado"><img src="img/31-nuevo-contado.png" width="440" height="388" alt="Ventana Nuevo contado: solo los de contado" loading="lazy" decoding="async"></button></figure><figure class="cap" style="--ar:1.2435;--k:1.000"><button class="ampliar" type="button" aria-label="Ampliar la captura: Ficha del contado por validar"><img src="img/32-contado-ficha.png" width="955" height="768" alt="Ficha del contado por validar" loading="lazy" decoding="async"><i class="pt" style="left:86.75%;top:10.27%;width:7.38%;height:4.17%"><b>4</b></i></button></figure></div>
+</section><section class="lamina" id="l-vercomo" data-id="vercomo" data-roles="soporte" data-titulo="«Ver como»: la vista de los Beefeaters" aria-labelledby="t-vercomo">
+  <div class="texto">
+    <div class="chips"><span class="rol" style="--c:#5b6474">Consulta y Soporte</span></div>
+    <h2 id="t-vercomo">«Ver como»: la vista de los Beefeaters</h2>
+    <div class="bloque"><h3>Qué haces</h3><ol><li class=con><span>Arriba, toca <b>Ver como</b>.</span></li><li class=con><span>Elige el área de quien pregunta: la pantalla se ve con sus pestañas y sus botones.</span></li><li><span>Todo es <b>«Modo soporte: solo para mirar»</b>: aunque toques un botón, nada se guarda.</span></li></ol></div>
+    <div class="bloque donde"><h3>Dónde</h3><p>Prospectos › cualquier pantalla › Ver como</p></div>
+    <div class="ojo"><h3>Ojo</h3><p>«Ver como Asesor» muestra todos los prospectos de la sucursal, no solo los de un asesor.</p></div>
+  </div>
+  <div class="fotos n2"><figure class="cap" style="--ar:3.1190;--k:0.446"><button class="ampliar" type="button" aria-label="Ampliar la captura: Menú Ver como con las áreas"><img src="img/34-ver-como-menu.png" width="1310" height="420" alt="Menú Ver como con las áreas" loading="lazy" decoding="async"><i class="pt" style="left:17.87%;top:15.00%;width:11.54%;height:7.14%"><b>1</b></i><i class="pt" style="left:18.40%;top:41.19%;width:18.47%;height:7.14%"><b>2</b></i></button></figure><figure class="cap" style="--ar:2.3393;--k:0.514"><button class="ampliar" type="button" aria-label="Ampliar la captura: Prospectos en modo soporte viendo como Asesor"><img src="img/35-ver-como-asesor.png" width="1310" height="560" alt="Prospectos en modo soporte viendo como Asesor" loading="lazy" decoding="async"></button></figure></div>
+</section><section class="lamina sola" data-id="reglas" data-roles="todos" data-titulo="Las reglas que más se preguntan" aria-labelledby="t-reglas">
+  <div class="texto">
+    <h2 id="t-reglas">Las reglas que más se preguntan</h2>
+    <ul class="reglas"><li><b>Asignar no es apartar.</b> El asesor asigna; el gerente aparta.</li><li><b>El apartado dura 7 días.</b> Desde el día 7 sale en rojo.</li><li><b>Nadie valida un pago que subió él mismo.</b> </li><li><b>Contabilidad valida; Caja timbra</b> y sube el PDF y el XML.</li><li><b>Sin alta en DMS no hay comprobante fiscal.</b> </li><li><b>Un estatus no se regresa</b> desde la app (tampoco «Rechazada»).</li><li><b>Con el desembolso iniciado</b> el contrato ya no se cancela.</li><li><b>Una unidad entregada</b> no se libera.</li><li><b>Si algo falla:</b> el botón Soporte, arriba en Prospectos.</li></ul>
+  </div>
+</section>
+  </div>
+  <footer class="pie-nav">
+    <button class="nav" id="ant" type="button">← Anterior</button>
+    <span class="anuncio" id="anuncio" aria-live="polite"></span>
+    <button class="nav primario" id="sig" type="button">Siguiente →</button>
+  </footer>
+</main>
+</div>
+<dialog id="visor" aria-label="Captura ampliada"><button class="cerrar" id="cerrar-visor" type="button" aria-label="Cerrar">✕</button><div id="visor-cont"></div></dialog>
+<script>
+const ROLES = [{"k": "todos", "n": "Todo el camino", "c": "#0b2545"}, {"k": "asesor", "n": "Asesor", "c": "#1d5fd1"}, {"k": "gerente", "n": "Gerente de Ventas", "c": "#7a3fc4"}, {"k": "fyi", "n": "F&I", "c": "#0a7468"}, {"k": "conta", "n": "Contabilidad", "c": "#965800"}, {"k": "admon", "n": "Administración de Ventas", "c": "#276b2b"}, {"k": "caja", "n": "Caja", "c": "#a8380a"}, {"k": "soporte", "n": "Consulta y Soporte", "c": "#5b6474"}];
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const todas = [...document.querySelectorAll(".lamina")];
+  const lienzo = $("#lamina"), rolesUl = $("#roles"), indiceOl = $("#indice");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const INTRO = ["portada", "empezar"];
+  let rol = "todos", i = 0;
+
+  const deRol = (r) => todas.filter((s) => r === "todos" || s.dataset.roles.split(" ").some((x) => x === "todos" || x === r));
+  const visibles = () => deRol(rol);
+
+  // menú por área, con cuántas láminas trae cada una
+  ROLES.forEach((r) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<button type="button" data-rol="${r.k}" aria-pressed="false"><span class="pto" style="--c:${r.c}"></span><span>${r.n}</span><span class="n">${deRol(r.k).length}</span></button>`;
+    rolesUl.append(li);
+  });
+
+  // al elegir un área se aterriza en su primera lámina propia (no en las de «todos»); si no tiene, en la primera después de la introducción
+  const primeraDelRol = () => {
+    const v = visibles();
+    const propia = v.findIndex((s) => !s.dataset.roles.split(" ").includes("todos"));
+    return Math.max(0, propia >= 0 ? propia : v.findIndex((s) => !INTRO.includes(s.dataset.id)));
+  };
+
+  function dibujar(foco = true) {
+    const v = visibles();
+    i = Math.max(0, Math.min(v.length - 1, i));
+    const s = v[i];
+    todas.forEach((x) => { x.hidden = x !== s; x.classList.remove("entra"); });
+    if (!reduce.matches) { void s.offsetWidth; s.classList.add("entra"); }
+    const pct = v.length > 1 ? Math.round((i / (v.length - 1)) * 100) : 100;
+    $("#progreso-i").style.width = pct + "%";
+    $("#progreso").setAttribute("aria-valuenow", pct);
+    const nombre = ROLES.find((r) => r.k === rol).n;
+    $("#cuenta").textContent = `${i + 1} / ${v.length}`;
+    $("#anuncio").textContent = `${nombre} · ${s.dataset.titulo}`;
+    $("#ant").disabled = i === 0;
+    $("#sig").disabled = i === v.length - 1;
+    rolesUl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.rol === rol));
+    indiceOl.innerHTML = v.map((x, k) => `<li><button type="button" data-i="${k}"${k === i ? ' aria-current="step"' : ""}>${x.dataset.titulo}</button></li>`).join("");
+    indiceOl.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+    lienzo.scrollTop = 0;
+    history.replaceState(null, "", `#${rol}/${s.dataset.id}`);
+    document.title = `${s.dataset.titulo} · Prospectos, guía por área`;
+    if (foco) lienzo.focus({ preventScroll: true });
+  }
+
+  function ir(delta) { i += delta; dibujar(); }
+  function elegirRol(r, aLaPrimera = true) { rol = r; i = aLaPrimera ? primeraDelRol() : 0; cerrarMenu(); dibujar(); }
+
+  // menú en celular
+  const abrirBtn = $("#abrir-menu"), velo = $("#velo");
+  function cerrarMenu() { document.body.classList.remove("menu-abierto"); velo.hidden = true; abrirBtn.setAttribute("aria-expanded", "false"); }
+  const celular = matchMedia("(max-width: 899px)");
+  abrirBtn.setAttribute("aria-expanded", celular.matches ? "false" : "true");
+  abrirBtn.addEventListener("click", () => {
+    if (!celular.matches) { // escritorio: el menú se pliega para darle más lugar a la captura
+      const plegado = document.body.classList.toggle("menu-plegado");
+      abrirBtn.setAttribute("aria-expanded", !plegado);
+      return;
+    }
+    const abierto = document.body.classList.toggle("menu-abierto");
+    velo.hidden = !abierto; abrirBtn.setAttribute("aria-expanded", abierto);
+    if (abierto) rolesUl.querySelector("button")?.focus();
+  });
+  velo.addEventListener("click", cerrarMenu);
+
+  // captura ampliada
+  const visor = $("#visor"), cont = $("#visor-cont");
+  function ampliar(fig) {
+    cont.replaceChildren(fig.cloneNode(true));
+    cont.querySelector(".ampliar")?.removeAttribute("aria-label");
+    visor.showModal();
+  }
+  $("#cerrar-visor").addEventListener("click", () => visor.close());
+  visor.addEventListener("click", (e) => { if (e.target === visor || e.target === cont) visor.close(); });
+
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("button");
+    if (!t) return;
+    if (t.matches("#roles button")) elegirRol(t.dataset.rol);
+    else if (t.matches(".carta")) elegirRol(t.dataset.rol);
+    else if (t.matches("#indice button")) { i = +t.dataset.i; cerrarMenu(); dibujar(); }
+    else if (t.matches("#sig, [data-sig]")) ir(1);
+    else if (t.matches("#ant")) ir(-1);
+    else if (t.matches(".ampliar") && !visor.contains(t)) ampliar(t.closest(".cap"));
+  });
+
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.body.classList.contains("menu-abierto")) { cerrarMenu(); abrirBtn.focus(); return; }
+    if (visor.open || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    const paso = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
+    if (paso) { e.preventDefault(); ir(paso); }
+    else if (e.key === "Home") { e.preventDefault(); i = 0; dibujar(); }
+    else if (e.key === "End") { e.preventDefault(); i = 1e9; dibujar(); }
+  });
+
+  // entrada: #area/lamina
+  const [r0, id0] = decodeURIComponent(location.hash.slice(1)).split("/");
+  if (ROLES.some((r) => r.k === r0)) rol = r0;
+  const k = visibles().findIndex((s) => s.dataset.id === id0);
+  i = k >= 0 ? k : 0;
+  dibujar(false);
+})();
+
+</script>
+</body>
+</html>
